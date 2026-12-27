@@ -1,0 +1,17 @@
+.git
+node_modules
+**/node_modules
+**/.next
+.env
+\*.log
+
+.env._
+!.env.example
+PLAN.md
+.aws
+\*\*/_.pem
+**/\*.key
+**/_.p12
+\*\*/_.pfx
+**/test-results
+**/playwright-report \*_/_.tsbuildinfo

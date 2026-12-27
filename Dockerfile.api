@@ -1,0 +1,12 @@
+FROM golang:1.27.5 AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -o /api ./apps/api && CGO_ENABLED=0 go build -o /worker ./apps/worker
+RUN mkdir -p /preview
+FROM gcr.io/distroless/static-debian13:nonroot
+COPY --from=build --chown=65532:65532 /preview /preview
+COPY --from=build /api /api
+COPY --from=build /worker /worker
+ENTRYPOINT ["/api"]
