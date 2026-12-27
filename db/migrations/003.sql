@@ -1,0 +1,3 @@
+CREATE TABLE equipment(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),name text NOT NULL,holder uuid REFERENCES users,created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE match_roles(match_id uuid REFERENCES matches ON DELETE CASCADE, kind text NOT NULL CHECK(kind IN ('referee','kit')), user_id uuid REFERENCES users ON DELETE SET NULL, accepted boolean NOT NULL DEFAULT false, PRIMARY KEY(match_id,kind));
+CREATE TABLE invitations(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),match_id uuid REFERENCES matches ON DELETE CASCADE,user_id uuid REFERENCES users ON DELETE CASCADE,expires timestamptz NOT NULL,status text NOT NULL DEFAULT 'pending',UNIQUE(match_id,user_id));
