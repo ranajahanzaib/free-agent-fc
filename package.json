@@ -1,0 +1,12 @@
+{
+  "name": "free-agent-fc",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "check": "pnpm --filter web check",
+    "lint": "pnpm --filter web lint",
+    "format:check": "pnpm --filter web exec prettier --check \"app/**/*.{ts,tsx,css}\" \"tests/**/*.ts\""
+  },
+  "packageManager": "pnpm@12.30.1"
+}

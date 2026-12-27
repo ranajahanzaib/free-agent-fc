@@ -1,0 +1,5 @@
+packages:
+  - apps/web
+  - packages/*
+# PLAN.md requests the latest stable releases, including newly published versions.
+minimumReleaseAge: 0
