@@ -42,15 +42,23 @@ jobs:
       - run: pnpm build
       - run: scripts/migrate.sh
       - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/seed.sql
-      - run: pnpm --filter web exec playwright install --with-deps chromium
+      - run: pnpm --filter web exec playwright install --with-deps chromium webkit
       - name: Browser workflows
         run: |
           export EMAIL_PREVIEW_DIR="$(mktemp -d)"
           go run ./apps/worker > /tmp/freeagent-worker.log 2>&1 &
           go run ./apps/api > /tmp/freeagent-api.log 2>&1 &
           pnpm --filter web start --port 3000 > /tmp/freeagent-web.log 2>&1 &
+          ready=false
           for n in $(seq 1 60); do
-            if curl -fsS http://localhost:3000/api/pitches > /dev/null; then break; fi
+            if curl -fsS http://localhost:3000/api/pitches > /dev/null 2>&1; then
+              ready=true
+              break
+            fi
             sleep 2
           done
+          if [ "$ready" != true ]; then
+            cat /tmp/freeagent-api.log /tmp/freeagent-worker.log /tmp/freeagent-web.log
+            exit 1
+          fi
           pnpm --filter web e2e
