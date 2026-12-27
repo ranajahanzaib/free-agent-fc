@@ -9,9 +9,13 @@ test('match centre displays database games accessibly', async ({ page }) => {
 });
 test('discover and inspect a game', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'View match' }).click();
-  await expect(page.getByRole('dialog')).toBeVisible();
-  await page.getByRole('button', { name: 'Join match' }).click();
+  await page.getByRole('button', { name: 'Discover games', exact: true }).click();
+  const openGame = page.getByRole('article').filter({ hasText: '· open' }).first();
+  await expect(openGame).toBeVisible();
+  await openGame.getByRole('button', { name: 'Details' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Join match' }).click();
   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
 });
 test('demo player can authenticate', async ({ request }) => {
